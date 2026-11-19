@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "installedAt": "2026-11-18T18:44:27.560Z",
+  "files": {
+    "D:\\InsightVault\\.claude\\settings.json": {
+      "plugins": [
+        "ruflo-mods@ruflo",
+        "ruflo-swarm@ruflo",
+        "ruflo-console@ruflo"
+      ],
+      "marketplace": true,
+      "env": true,
+      "claudeInstalled": [
+        "ruflo-mods@ruflo",
+        "ruflo-console@ruflo"
+      ]
+    }
+  }
+}
