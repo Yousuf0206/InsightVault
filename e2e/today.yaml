@@ -1,0 +1,62 @@
+# T065: a returning user completes the Today session (US2, FR-006..FR-010, FR-024).
+#
+# Precondition: an onboarded install (run e2e/onboarding.yaml first) on a later local day,
+# so Today offers a new session. On the same day as onboarding, Today already shows the
+# completed Day-1 session and only the "completed" checks at the end run.
+#
+#   maestro test -e APP_ID=<android package / iOS bundle id> e2e/today.yaml
+appId: ${APP_ID}
+name: Returning user completes Today
+---
+- launchApp
+- extendedWaitUntil:
+    visible: 'Today.s session'
+    timeout: 15000
+- assertNotVisible: 'InsightVault Premium'
+
+- runFlow:
+    when:
+      visible: 'Start|Resume'
+    commands:
+      - tapOn: 'Start|Resume'
+      # Summary sessions open on the reader; Cards sessions open on the cards (FR-006)
+      - runFlow:
+          when:
+            visible: 'Continue to idea cards'
+          commands:
+            - tapOn: 'Continue to idea cards'
+      - assertVisible: 'Card 1 of .*'
+      - tapOn: 'Next'
+      - assertVisible: 'Card 2 of .*'
+
+      # Leave mid-session and come back to the same place (FR-009)
+      - tapOn: 'Close'
+      - assertVisible: 'Resume'
+      - tapOn: 'Resume'
+      - assertVisible: 'Card 2 of .*'
+
+      - repeat:
+          while:
+            notVisible: 'Take the quiz'
+          commands:
+            - tapOn: 'Next'
+      - tapOn: 'Take the quiz'
+
+      # Quiz (FR-010): immediate feedback, then the next question
+      - repeat:
+          while:
+            notVisible: 'Session complete'
+          commands:
+            - tapOn:
+                id: 'quiz-option-0'
+            - assertVisible: 'Next question|Finish'
+            - tapOn: 'Next question|Finish'
+
+      - assertVisible: 'day streak'
+      - assertVisible: 'insights'
+      - tapOn: 'Back to Today'
+
+# Completed state: one session per day, no second session offered (FR-024)
+- assertVisible: 'Done for today'
+- assertVisible: 'Explore more in Discover'
+- assertNotVisible: 'Start'

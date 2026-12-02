@@ -1,0 +1,7 @@
+{
+  // Project references for the workspace's plain TypeScript packages.
+  // apps/mobile (Expo) and apps/admin (Next.js) keep their framework tsconfigs
+  // and are type-checked with their own `typecheck` scripts.
+  "files": [],
+  "references": [{ "path": "./packages/shared" }]
+}

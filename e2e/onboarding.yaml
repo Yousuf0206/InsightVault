@@ -1,0 +1,75 @@
+# T040: fresh install → first session completion, asserting no paywall or sign-up wall
+# (US1, FR-001..FR-004, SC: first content < 90 s).
+#
+# Run against a development or preview build:
+#   maestro test -e APP_ID=<android package / iOS bundle id> e2e/onboarding.yaml
+# APP_ID is a variable because the store identifiers are not set in app.json yet.
+appId: ${APP_ID}
+name: Onboarding to first insight
+---
+- clearState
+- launchApp:
+    clearKeychain: true
+
+# Welcome (T041)
+- assertVisible: 'InsightVault'
+- assertVisible: 'Your vault of powerful insights'
+- assertNotVisible: 'InsightVault Premium'
+- tapOn: 'Get Started'
+
+# Goal Selection (T042): Continue disabled at 0, max 4
+- assertVisible: 'What do you want to get better at?'
+- assertVisible:
+    text: 'Continue'
+    enabled: false
+- tapOn: 'Productivity'
+- tapOn: 'Money & Career'
+- assertVisible: 'Pick up to 4. 2 selected.'
+- tapOn: 'Continue'
+
+# Daily Time (T043) and Format (T044)
+- assertVisible: 'How much time do you have each day?'
+- tapOn: '5 minutes'
+- assertVisible: 'How do you like to learn?'
+- tapOn: 'Reading'
+
+# Ready (T047): selected goals listed, no sign-up or paywall
+- assertVisible: 'Your first insight is ready'
+- assertVisible: 'Selected for: Productivity + Money & Career'
+- assertNotVisible: 'InsightVault Premium'
+- assertNotVisible: 'Create a free account'
+- tapOn: 'Start Session'
+
+# First session: 5-minute user gets a Cards session (FR-006)
+- assertVisible: 'Cards session · 5 min'
+- assertVisible: 'Card 1 of 5'
+- repeat:
+    times: 4
+    commands:
+      - tapOn: 'Next'
+- tapOn: 'Take the quiz'
+
+# Quiz (FR-010): answer each question, feedback and explanation appear
+- repeat:
+    while:
+      notVisible: 'Nice work!'
+    commands:
+      - tapOn:
+          id: 'quiz-option-0'
+      - assertVisible: 'Next question|Finish'
+      - tapOn: 'Next question|Finish'
+
+# Completion (T049): Day 1 + 1 insight, skippable prompt; permission asked only after it (T050)
+- assertVisible: 'Day 1'
+- assertVisible: '1 insight collected'
+- assertNotVisible: 'InsightVault Premium'
+- tapOn: 'Not now'
+- runFlow:
+    when:
+      visible: 'Allow'
+    commands:
+      - tapOn: 'Allow'
+
+# Lands on Today with the tab shell
+- assertVisible: 'Today'
+- assertVisible: 'Discover'

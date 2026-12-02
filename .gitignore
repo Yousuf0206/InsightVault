@@ -5,3 +5,23 @@
 .claude-flow/data/
 .claude-flow/logs/
 .claude-flow/sessions/
+
+# Node / build output
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.expo/
+*.tsbuildinfo
+*.log
+
+# Environment files (templates stay tracked)
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

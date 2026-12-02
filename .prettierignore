@@ -1,0 +1,19 @@
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.expo/
+pnpm-lock.yaml
+supabase/.temp/
+# Tooling and planning folders managed outside the app code
+.claude/
+.claude-flow/
+.specify/
+.swarm/
+.agents/
+history/
+specs/
+CLAUDE.md
+next-env.d.ts
+packages/shared/src/db-types.ts

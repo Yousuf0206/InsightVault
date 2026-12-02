@@ -1,0 +1,776 @@
+{
+  "confidence": {
+    "hook": "Waiting to feel confident before you act gets it backwards. Confidence is mostly a record of things you've done.",
+    "slug": "confidence-from-small-proof",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "confidence",
+        "isPrimary": true
+      }
+    ],
+    "title": "Confidence Comes From Small Proof",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["habits", "self-belief"],
+    "oneLiner": "Act first, collect proof, and let confidence catch up.",
+    "ideaCards": [
+      {
+        "body": "Many people wait to feel confident before they try something new. But confidence is largely a summary of past evidence. Without action there is no evidence, so the feeling never arrives. Acting while still unsure is not fake; it is how you collect the proof confidence is built from.",
+        "title": "Proof before feeling"
+      },
+      {
+        "body": "One dramatic success can feel like luck. Ten small ones feel like skill. Choose actions you can repeat often, such as asking one question in every meeting. Frequent, manageable wins steadily change how you see yourself, without the risk of one big public failure setting you back.",
+        "title": "Small reps beat big leaps"
+      },
+      {
+        "body": "Your memory replays awkward moments and quietly forgets the times things went fine. Keep a short log of each small act and its real outcome. When doubt returns, read it. Written evidence is harder for your inner critic to dismiss than a vague sense that things went okay.",
+        "title": "Write down what happened"
+      },
+      {
+        "body": "A racing heart before speaking up feels like a warning, but it is the same arousal you feel before something exciting. It usually drops within a minute of starting. Treat nerves as a sign that you are stretching, and act anyway rather than waiting for them to disappear.",
+        "title": "Nerves are a signal, not a stop"
+      },
+      {
+        "body": "Once a small act feels easy, choose a slightly harder one. Speaking first in a meeting becomes presenting a short update, then leading a discussion. Each step builds on proof from the last. Moving gradually keeps the challenge real without overwhelming you, so the confidence you gain stays put.",
+        "title": "Raise the bar slowly"
+      }
+    ],
+    "difficulty": "beginner",
+    "estMinutes": 5,
+    "keyInsights": [
+      {
+        "body": "Belief in your ability grows from evidence that you can do the thing.",
+        "heading": "Confidence follows action"
+      },
+      {
+        "body": "Tiny, repeated wins build more lasting confidence than rare big moments.",
+        "heading": "Small reps count"
+      },
+      {
+        "body": "Memory favours failures; writing down successes balances the record.",
+        "heading": "Record the evidence"
+      },
+      {
+        "body": "Nervousness before acting is normal and usually fades once you begin.",
+        "heading": "Discomfort is not danger"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "You feel nervous about sharing ideas in meetings. What is the first step?",
+        "options": [
+          "Wait until you feel ready",
+          "Ask one short question in your next meeting",
+          "Volunteer to run the next big presentation",
+          "Avoid meetings for a while"
+        ],
+        "explanation": "Small, repeatable actions build evidence without big risk.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Why keep a written log of small wins?",
+        "options": [
+          "To show your manager",
+          "Memory tends to favour failures, so writing balances it",
+          "It is required for promotion",
+          "To compare yourself to others"
+        ],
+        "explanation": "Written evidence counters the mind's bias toward remembering failures.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Your heart races before speaking. What does the idea suggest?",
+        "options": [
+          "Take it as a sign to stay quiet",
+          "Treat it as normal arousal and speak anyway",
+          "Leave the room",
+          "Wait until it stops completely"
+        ],
+        "explanation": "Nerves usually fade after starting; they are not a reason to stop.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Choose one small thing that makes you slightly nervous, such as speaking first in a meeting. Do it three times this week and write down what actually happened each time."
+  },
+  "creativity": {
+    "hook": "Good ideas are rare because we only produce a handful, then judge each one harshly.",
+    "slug": "the-daily-idea-quota",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "creativity",
+        "isPrimary": true
+      }
+    ],
+    "title": "The Daily Idea Quota",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["brainstorming", "ideas"],
+    "oneLiner": "Quantity first, judgement later; quality hides in the long list.",
+    "ideaCards": [
+      {
+        "body": "The first few ideas on any topic are usually the same ones everyone else thinks of. They are not bad, but they are rarely special. Pushing past them is where original thinking starts, which is why a fixed quota of ten forces you beyond the easy answers into new ground.",
+        "title": "The obvious come first"
+      },
+      {
+        "body": "Evaluating each idea as it appears slows you down and makes you cautious. Write everything, including silly ideas, until the list is done. Judge afterwards with fresh eyes. Separating the two modes keeps the flow going and often turns a weak idea into the seed of a good one.",
+        "title": "Don't judge while you generate"
+      },
+      {
+        "body": "'Be more creative' gives your mind nothing to work with. 'Ten ways to make onboarding faster' does. A specific question with a clear target narrows the search and makes ideas easier to find. Constraints are not the enemy of creativity; they give it direction and a starting point.",
+        "title": "Ask a sharp question"
+      },
+      {
+        "body": "An impractical idea can contain a useful piece. 'Hire a chef for the office' might become 'host a monthly team lunch'. When reviewing your list, look for parts worth keeping rather than whole ideas to accept or reject. Combining fragments is often where the best solutions come from.",
+        "title": "Bad ideas lead somewhere"
+      },
+      {
+        "body": "Like any skill, idea generation improves with practice. Ten ideas a day feels hard at first and much easier after a couple of weeks. Over a month you produce hundreds of ideas, and even if only a few are excellent, that is far more than waiting for inspiration ever gives you.",
+        "title": "Make it a daily rep"
+      }
+    ],
+    "difficulty": "beginner",
+    "estMinutes": 7,
+    "keyInsights": [
+      {
+        "body": "The best ideas usually appear after the obvious ones are used up.",
+        "heading": "Volume produces quality"
+      },
+      {
+        "body": "Criticising while generating shuts down new ideas.",
+        "heading": "Separate generating from judging"
+      },
+      {
+        "body": "A specific question gives the mind something to push against.",
+        "heading": "Constraints help"
+      },
+      {
+        "body": "Generating ideas daily makes it faster and less effortful.",
+        "heading": "Practice builds the skill"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "You need a new name for a product. What is the best approach?",
+        "options": [
+          "Wait for inspiration",
+          "List twenty names without judging, then review",
+          "Pick the first good one",
+          "Ask for one perfect suggestion"
+        ],
+        "explanation": "Volume without judgement pushes past obvious options.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Which prompt is most likely to produce useful ideas?",
+        "options": [
+          "Be more innovative",
+          "Ten ways to cut customer wait time",
+          "Think outside the box",
+          "Improve things"
+        ],
+        "explanation": "Specific questions give the mind a clear target.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "An idea on your list is clearly impractical. What should you do?",
+        "options": [
+          "Delete it immediately",
+          "Look for a useful part to adapt",
+          "Stop generating ideas",
+          "Restart the list"
+        ],
+        "explanation": "Fragments of weak ideas often lead to strong ones.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Each morning this week, write ten ideas on one question, such as 'ten ways to improve my commute'. Don't judge them until the list is complete."
+  },
+  "leadership": {
+    "hook": "Most 'performance problems' start as expectations that only existed in the manager's head.",
+    "slug": "make-expectations-explicit",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "relationships",
+        "isPrimary": false
+      },
+      {
+        "slug": "leadership",
+        "isPrimary": true
+      }
+    ],
+    "title": "Make Expectations Explicit",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["delegation", "management"],
+    "oneLiner": "If it isn't said clearly, it isn't expected fairly.",
+    "ideaCards": [
+      {
+        "body": "Managers often carry a detailed picture of what they want and assume it is obvious. When the result differs, it looks like poor performance, but the real gap was communication. Before judging someone's work, ask whether you ever described what good looked like in plain, specific terms.",
+        "title": "Hidden expectations"
+      },
+      {
+        "body": "Say what the finished result includes: format, length, audience, level of polish. 'A one-page summary for the board, rough is fine' leads to very different work than 'write something up'. A clear finish line saves both of you from rework and awkward conversations later on in the week.",
+        "title": "Describe the finish line"
+      },
+      {
+        "body": "Tell people how much authority they have. Should they decide and inform you, recommend an option for you to approve, or check in before each step? Without this, confident people overstep and careful people wait. Naming the level up front avoids both problems and builds trust over time.",
+        "title": "Set the freedom level"
+      },
+      {
+        "body": "After delegating, ask the person to explain the task in their own words. It feels slightly formal, but it reliably surfaces misunderstandings while they are still cheap to fix. Frame it as checking your own clarity, not testing them, so it never feels like a quiz.",
+        "title": "Ask for a read-back"
+      },
+      {
+        "body": "A short message summarising the task, deadline and freedom level gives everyone something to refer back to. Memory of a conversation fades and shifts. A written note protects the person doing the work as much as the manager, because it records exactly what was agreed between you.",
+        "title": "Write it down"
+      }
+    ],
+    "difficulty": "intermediate",
+    "estMinutes": 10,
+    "keyInsights": [
+      {
+        "body": "People can't meet expectations they never heard.",
+        "heading": "Unspoken standards cause friction"
+      },
+      {
+        "body": "A clear picture of the finished result prevents rework.",
+        "heading": "Define done"
+      },
+      {
+        "body": "Say whether they should decide, recommend, or check in first.",
+        "heading": "State the level of freedom"
+      },
+      {
+        "body": "Having them restate the task reveals gaps before work begins.",
+        "heading": "Check understanding"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "A report came back far longer than you wanted. What is the most likely root cause?",
+        "options": [
+          "The person is careless",
+          "You never stated the expected length",
+          "Reports are always too long",
+          "They wanted to impress you"
+        ],
+        "explanation": "Unstated expectations are the most common cause of mismatched results.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Which instruction sets the freedom level?",
+        "options": [
+          "Do your best",
+          "Pick a vendor and tell me which you chose",
+          "Let me know how it goes",
+          "This is important"
+        ],
+        "explanation": "It states that they decide and inform you.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Why ask someone to repeat the task back?",
+        "options": [
+          "To test their memory",
+          "To surface misunderstandings early",
+          "To slow them down",
+          "To create a paper trail for discipline"
+        ],
+        "explanation": "A read-back reveals gaps while they are cheap to fix.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Next time you delegate, write three lines: what done looks like, when it is due, and how much freedom they have. Ask them to repeat it back in their own words."
+  },
+  "money-career": {
+    "hook": "Most raises are not given. They are asked for, by people who prepared better than their manager expected.",
+    "slug": "how-to-ask-for-more",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "money-career",
+        "isPrimary": true
+      },
+      {
+        "slug": "confidence",
+        "isPrimary": false
+      }
+    ],
+    "title": "How to Ask for More at Work",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["negotiation", "salary"],
+    "oneLiner": "Bring evidence, name a number, and make it easy to say yes.",
+    "ideaCards": [
+      {
+        "body": "Your manager may like you but still need approval from finance or their own boss. A short written summary of your results gives them something to forward and defend. You are not just asking for money; you are making it easy for an ally to argue on your behalf.",
+        "title": "Arm your manager"
+      },
+      {
+        "body": "Describe what changed because of your work: revenue gained, hours saved, customers kept, errors reduced. Attach numbers wherever possible. Hard work matters, but decision makers fund results. A sentence like 'cut report time from two days to four hours' is stronger than 'I worked late most weeks'.",
+        "title": "Lead with outcomes"
+      },
+      {
+        "body": "Look up pay ranges for your role and location, then ask for a specific figure near the upper part of a reasonable range. A precise number signals preparation. Saying 'whatever you think is fair' hands the framing to the other side, who will usually start lower than you would.",
+        "title": "Name a researched number"
+      },
+      {
+        "body": "Once you state your number, stop talking. Silence feels uncomfortable, and many people rush to soften their request or offer a discount on themselves. Let your manager respond first. The pause shows confidence and gives them space to consider the request rather than react to your nerves.",
+        "title": "Pause after asking"
+      },
+      {
+        "body": "If the answer is no, ask what specific results would justify the raise and agree a date to review them. Write it down afterwards in a short email. You leave with a plan instead of a rejection, and your manager is now committed to a clear, measurable path.",
+        "title": "Turn no into next steps"
+      }
+    ],
+    "difficulty": "intermediate",
+    "estMinutes": 9,
+    "keyInsights": [
+      {
+        "body": "Your manager often has to justify a raise to someone else. Give them the material.",
+        "heading": "Managers need a case to approve"
+      },
+      {
+        "body": "Outcomes with numbers persuade more than descriptions of how hard you worked.",
+        "heading": "Results beat effort"
+      },
+      {
+        "body": "A clear, researched number frames the conversation better than 'whatever is fair'.",
+        "heading": "Anchor with a specific figure"
+      },
+      {
+        "body": "If the answer is no, ask what would make it yes and agree a date to revisit.",
+        "heading": "A no can become a plan"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Which statement is strongest in a raise conversation?",
+        "options": [
+          "I always stay late",
+          "I reduced customer churn by 12% this year",
+          "I deserve more after three years",
+          "Everyone else got a raise"
+        ],
+        "explanation": "Specific outcomes with numbers persuade decision makers.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Your manager says the budget is frozen. What is the best response?",
+        "options": [
+          "Accept and drop the subject",
+          "Ask what results would justify it and agree a review date",
+          "Threaten to quit",
+          "Ask for a smaller amount immediately"
+        ],
+        "explanation": "Turning no into a plan keeps the raise on the table.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Why name a specific researched number?",
+        "options": [
+          "It sounds aggressive",
+          "It anchors the conversation in your favour",
+          "Managers require exact numbers by law",
+          "It avoids any negotiation"
+        ],
+        "explanation": "A precise figure frames the discussion and shows preparation.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Start a simple 'evidence file' today: each week, note one result you delivered with a number attached. Before your next review, turn the top five into a one-page case."
+  },
+  "productivity": {
+    "hook": "You don't avoid hard tasks because they are hard. You avoid them because starting feels vague.",
+    "slug": "the-two-minute-start",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "productivity",
+        "isPrimary": true
+      },
+      {
+        "slug": "mental-clarity",
+        "isPrimary": false
+      }
+    ],
+    "title": "The Two-Minute Start",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["habits", "procrastination"],
+    "oneLiner": "Make starting so small that skipping it feels silly.",
+    "ideaCards": [
+      {
+        "body": "When a task has no obvious first step, your brain cannot picture doing it, so it reads the task as risky and steers you toward easier things. The fix is not more willpower. It is turning the task into a concrete first action you can see yourself doing right now.",
+        "title": "Vague tasks feel heavy"
+      },
+      {
+        "body": "Write the next step as something your hands do: open the spreadsheet, type the subject line, put on running shoes. Physical actions are easy to picture and hard to argue with. Abstract steps like 'think about the plan' invite more delay because nothing visibly happens when you do them.",
+        "title": "Name the physical action"
+      },
+      {
+        "body": "Promise yourself only two minutes on the first action. After that you may stop with a clear conscience. Usually you keep going, because the hardest part was opening the task. Even if you stop, you have broken the avoidance loop and made tomorrow's start easier.",
+        "title": "Two minutes, then decide"
+      },
+      {
+        "body": "Unfinished tasks stay active in memory and quietly nag for attention. Starting a task, even briefly, creates that open loop on purpose. You will find yourself thinking about it later, often with ideas, which makes returning to it feel natural instead of forced.",
+        "title": "Open loops pull you back"
+      },
+      {
+        "body": "Judge your day by how many important tasks you started, not by hours logged. Several honest starts beat one long session you never began. Over a week, small starts on the right tasks add up to real progress on work you would otherwise keep postponing.",
+        "title": "Stack starts, not hours"
+      }
+    ],
+    "difficulty": "beginner",
+    "estMinutes": 6,
+    "keyInsights": [
+      {
+        "body": "A task like 'sort out taxes' has no first move, so the brain treats it as a threat and looks elsewhere.",
+        "heading": "Vagueness drives avoidance"
+      },
+      {
+        "body": "Effort peaks in the first minutes. Once a task is open, continuing costs far less than beginning.",
+        "heading": "Starting is the expensive part"
+      },
+      {
+        "body": "Keep the full goal, but define an opening step small enough to do while still feeling reluctant.",
+        "heading": "Shrink the entry, not the goal"
+      },
+      {
+        "body": "A started task stays mentally open, which pulls you back to it. Use that pull before it fades.",
+        "heading": "Momentum is real but short"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "You keep postponing 'plan the team offsite'. What is the best first step?",
+        "options": [
+          "Block a full afternoon next week",
+          "Open a doc and list three possible dates",
+          "Wait until you feel motivated",
+          "Ask someone else to do it"
+        ],
+        "explanation": "A concrete physical action removes the vagueness that drives avoidance.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Why does a two-minute commitment work?",
+        "options": [
+          "Two minutes is enough to finish most tasks",
+          "It lowers the cost of starting, which is the hardest part",
+          "It tricks you into working all day",
+          "It replaces the need for goals"
+        ],
+        "explanation": "Effort peaks at the start; once begun, continuing is cheaper.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "After two minutes you want to stop. What does the method suggest?",
+        "options": [
+          "Push on for an hour anyway",
+          "Stop without guilt; you have still broken the avoidance loop",
+          "Restart the timer until you finish",
+          "Switch to a different hard task"
+        ],
+        "explanation": "Stopping is allowed. The open loop makes the next start easier.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Pick the task you have postponed longest. Write the first physical action on a sticky note and do only that for two minutes. Stop if you want to; most days you won't."
+  },
+  "health-energy": {
+    "hook": "A perfectly planned calendar fails if you meet its hardest hours with nothing left in the tank.",
+    "slug": "manage-energy-not-time",
+    "tier": "premium",
+    "goals": [
+      {
+        "slug": "productivity",
+        "isPrimary": false
+      },
+      {
+        "slug": "health-energy",
+        "isPrimary": true
+      }
+    ],
+    "title": "Manage Energy, Not Just Time",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["energy", "rest", "scheduling"],
+    "oneLiner": "Schedule hard work for your best hours, and protect the recovery that makes them possible.",
+    "ideaCards": [
+      {
+        "body": "An hour at your sharpest is worth far more than an hour when you are drained. Yet most calendars treat every slot the same. Paying attention to when you think best lets you get more done in fewer hours, simply by putting the right work in the right place.",
+        "title": "Hours are not equal"
+      },
+      {
+        "body": "For a few days, note your energy every two hours on a simple one to five scale. Patterns appear quickly: many people peak mid-morning and dip after lunch. Your pattern may differ. Knowing it turns vague tiredness into information you can plan around instead of fight against.",
+        "title": "Find your peaks"
+      },
+      {
+        "body": "Put deep thinking, writing and hard decisions in your peak hours. Use dips for email, admin and routine calls that need less focus. You are not working less; you are spending each type of energy on the kind of task it suits, which lowers effort and raises quality at the same time.",
+        "title": "Match the work"
+      },
+      {
+        "body": "Working straight through feels productive but steadily drains focus. A short walk, stretch or a few minutes away from screens every hour or so restores attention. Treat these pauses as part of the work, because the next block of effort depends on the recovery that came before it.",
+        "title": "Breaks are fuel"
+      },
+      {
+        "body": "Every energy plan rests on sleep. Short sleep lowers your peaks and deepens your dips, and no amount of coffee or clever scheduling fully fixes that. If your energy ratings are low across the whole day, look at bedtime and sleep consistency before rearranging your calendar again.",
+        "title": "Sleep sets your ceiling"
+      }
+    ],
+    "difficulty": "intermediate",
+    "estMinutes": 12,
+    "keyInsights": [
+      {
+        "body": "Most people have predictable peaks and dips. Plans that ignore them waste the peaks.",
+        "heading": "Energy varies through the day"
+      },
+      {
+        "body": "Demanding work fits high-energy hours; routine work fits the dips.",
+        "heading": "Match task to energy"
+      },
+      {
+        "body": "Short breaks restore focus and make the next block more productive.",
+        "heading": "Recovery is part of work"
+      },
+      {
+        "body": "No scheduling trick makes up for consistently short sleep.",
+        "heading": "Sleep sets the ceiling"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "You think most clearly at 9–11 a.m. When should you write the strategy proposal?",
+        "options": ["After lunch", "9–11 a.m.", "Late evening", "Whenever a gap appears"],
+        "explanation": "Demanding work belongs in your highest-energy hours.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Your energy is low all day, every day. What should you check first?",
+        "options": ["Your to-do app", "Your sleep", "Your email settings", "Your desk layout"],
+        "explanation": "Sleep sets the ceiling for every other energy strategy.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "Why schedule short breaks?",
+        "options": [
+          "To look busy less often",
+          "They restore focus for the next block",
+          "They are required by law",
+          "To reduce total work"
+        ],
+        "explanation": "Recovery makes the following work block more effective.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "For three days, rate your energy from 1 to 5 every two hours. Then move your most demanding task into your highest-energy slot and put routine work in your lowest."
+  },
+  "relationships": {
+    "hook": "Most arguments are not about disagreement. They're about two people who both feel unheard.",
+    "slug": "listen-to-understand",
+    "tier": "free",
+    "goals": [
+      {
+        "slug": "relationships",
+        "isPrimary": true
+      },
+      {
+        "slug": "leadership",
+        "isPrimary": false
+      }
+    ],
+    "title": "Listen to Understand, Not to Reply",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["communication", "listening"],
+    "oneLiner": "People listen better once they feel heard.",
+    "ideaCards": [
+      {
+        "body": "In many conversations we are not really listening. We are waiting for a gap so we can say what we already planned. The other person senses this, repeats themselves more forcefully, and the exchange turns into two speeches. Real listening means pausing your reply until you understand theirs.",
+        "title": "The reply trap"
+      },
+      {
+        "body": "Before giving your opinion, restate the other person's point in your own words and ask if you got it right. It takes twenty seconds. It catches misunderstandings early and shows clearly that you were paying attention, which changes the tone of the whole conversation for both of you.",
+        "title": "Summarise before you speak"
+      },
+      {
+        "body": "When someone feels their point has truly landed, they stop defending it so hard. Their attention becomes free to hear yours. This is why a quick summary often calms a tense discussion. You are not agreeing with them; you are simply removing their need to keep repeating themselves.",
+        "title": "Heard people soften"
+      },
+      {
+        "body": "Words like 'always', 'unfair' or 'soon' mean different things to different people. Instead of reacting to the word, ask a curious question: what would 'soon' look like for you? Clarifying first avoids long arguments about a position the other person never actually held.",
+        "title": "Ask what they mean"
+      },
+      {
+        "body": "Teams share problems with leaders who listen without rushing to judge. That early warning is valuable. A leader who summarises concerns and asks questions hears about issues while they are still small, and earns trust that makes hard decisions easier to accept later on.",
+        "title": "Listening is leadership"
+      }
+    ],
+    "difficulty": "beginner",
+    "estMinutes": 8,
+    "keyInsights": [
+      {
+        "body": "While others talk, we often plan our reply and miss what they mean.",
+        "heading": "We rehearse instead of listen"
+      },
+      {
+        "body": "Repeating someone's point in your own words shows you understood it.",
+        "heading": "Summaries prove listening"
+      },
+      {
+        "body": "People become more open to your view once they know theirs registered.",
+        "heading": "Feeling heard lowers defences"
+      },
+      {
+        "body": "Asking what someone means avoids arguing against a point they never made.",
+        "heading": "Questions beat assumptions"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "Your partner says 'You never help around the house.' What is the best first response?",
+        "options": [
+          "List everything you did this week",
+          "Summarise how they feel and ask what would help",
+          "Point out the word 'never' is wrong",
+          "Change the subject"
+        ],
+        "explanation": "Showing you heard them lowers defences before you share your view.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "What is the main purpose of summarising someone's point?",
+        "options": [
+          "To agree with them",
+          "To prove you understood and catch misunderstandings",
+          "To buy time for your reply",
+          "To end the conversation"
+        ],
+        "explanation": "A summary confirms understanding; it does not mean agreement.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "A colleague says the deadline is 'unrealistic'. What should you do first?",
+        "options": [
+          "Argue that it is realistic",
+          "Ask what a realistic deadline would look like to them",
+          "Escalate to your manager",
+          "Ignore the comment"
+        ],
+        "explanation": "Clarifying vague words avoids arguing past each other.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "In your next important conversation, before giving your view, summarise what the other person said and ask 'Did I get that right?'. Only continue once they say yes."
+  },
+  "mental-clarity": {
+    "hook": "Telling yourself to stop worrying rarely works. Giving worry a scheduled time often does.",
+    "slug": "the-worry-window",
+    "tier": "premium",
+    "goals": [
+      {
+        "slug": "health-energy",
+        "isPrimary": false
+      },
+      {
+        "slug": "mental-clarity",
+        "isPrimary": true
+      }
+    ],
+    "title": "The Worry Window",
+    "source": {
+      "type": "original"
+    },
+    "topics": ["anxiety", "focus", "rest"],
+    "oneLiner": "Postpone worry to a set time, then turn what you can into action.",
+    "ideaCards": [
+      {
+        "body": "When you tell yourself not to think about a worry, part of your mind keeps checking whether you are thinking about it. That checking keeps the worry active. This is why forced calm often fails. A gentler approach is to give the worry a time and place instead of fighting it.",
+        "title": "Stopping makes it louder"
+      },
+      {
+        "body": "Pick a fifteen-minute window at the same time each day, ideally not right before bed. When a worry shows up at other times, tell yourself you will deal with it in the window. Postponing feels possible in a way that stopping does not, and many worries fade before the window arrives.",
+        "title": "Schedule the worry"
+      },
+      {
+        "body": "Keep a note on your phone or a small pad. Writing a worry down shows your brain it has been captured, so it does not need to keep repeating it. On paper, a vague dread often turns into a specific question, which is much easier to think about calmly and clearly.",
+        "title": "Write it down"
+      },
+      {
+        "body": "In the window, sort each worry. If you can do something, write one concrete next step and schedule it. If you cannot control it, note that and practise letting it sit without solving it. Mixing the two leads to endless mental rehearsal of problems that have no action attached.",
+        "title": "Act or accept"
+      },
+      {
+        "body": "Over time, the window trains your mind that worries have a proper place. Focus improves during work and evenings feel lighter. If worry is intense or constant, or affects sleep and daily life, it is worth speaking to a doctor or therapist rather than relying on a technique alone.",
+        "title": "Protect the rest of the day"
+      }
+    ],
+    "difficulty": "advanced",
+    "estMinutes": 14,
+    "keyInsights": [
+      {
+        "body": "Trying not to think about something tends to make it return more often.",
+        "heading": "Suppression backfires"
+      },
+      {
+        "body": "Delaying a worry to a set time is more achievable than banishing it.",
+        "heading": "Postponing is easier than stopping"
+      },
+      {
+        "body": "A worry on paper feels smaller and more specific than one in your head.",
+        "heading": "Writing creates distance"
+      },
+      {
+        "body": "Some worries need action; others need acceptance. Treat them differently.",
+        "heading": "Sort worries by control"
+      }
+    ],
+    "quizQuestions": [
+      {
+        "prompt": "A worry about a work presentation pops up during dinner. What fits the method?",
+        "options": [
+          "Try hard to stop thinking about it",
+          "Write it down and save it for your worry window",
+          "Rehearse the presentation in your head",
+          "Check email to feel in control"
+        ],
+        "explanation": "Capturing and postponing is easier than suppressing.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "In the worry window, a worry is about the economy. What should you do?",
+        "options": [
+          "Plan a detailed response",
+          "Note it is outside your control and practise accepting it",
+          "Research it for an hour",
+          "Move it to tomorrow's window"
+        ],
+        "explanation": "Uncontrollable worries need acceptance, not endless planning.",
+        "correctIndex": 1
+      },
+      {
+        "prompt": "When should you seek professional help?",
+        "options": [
+          "Never; the technique is enough",
+          "When worry is intense or affects sleep and daily life",
+          "Only if the window takes longer than fifteen minutes",
+          "After trying for a full year"
+        ],
+        "explanation": "Persistent, disruptive worry deserves support beyond a self-help technique.",
+        "correctIndex": 1
+      }
+    ],
+    "applicationSection": "Set a fifteen-minute 'worry window' at the same time each day. When a worry appears outside it, jot it down and postpone it. In the window, review the list and write one next step for each worry you can act on."
+  }
+}
