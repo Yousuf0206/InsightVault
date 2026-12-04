@@ -73,6 +73,12 @@
         "projectId": "0049a617-e147-417b-85cc-685462f4d387"
       }
     },
-    "owner": "muhammadyousuf86"
+    "owner": "muhammadyousuf86",
+    "updates": {
+      "url": "https://u.expo.dev/0049a617-e147-417b-85cc-685462f4d387"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
   }
 }
