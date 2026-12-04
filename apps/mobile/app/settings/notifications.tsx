@@ -3,9 +3,9 @@
 // during a trial so nobody is charged by surprise (Principle IV).
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Screen, spacing, useTheme } from '@/components';
+import { AppText, Button, Card, Screen, spacing, Toggle, useTheme } from '@/components';
 import {
   hasNotificationPermission,
   registerPushDevice,
@@ -181,7 +181,7 @@ function ToggleRow(props: {
           {props.detail}
         </AppText>
       </View>
-      <Switch
+      <Toggle
         accessibilityLabel={props.label}
         accessibilityHint={props.detail}
         value={props.value}

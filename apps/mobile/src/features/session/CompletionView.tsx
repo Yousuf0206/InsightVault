@@ -1,8 +1,10 @@
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { AppText, Button, Card, spacing } from '@/components';
+import { AppText, Button, spacing, StatTile, useTheme } from '@/components';
 
 import type { CompletionResult } from '../today/api';
+import { Celebration } from './Celebration';
 
 interface Props {
   result: CompletionResult | null;
@@ -15,50 +17,57 @@ interface Props {
 }
 
 export function CompletionView({ result, offline, onReadSummary, onDiscover, onDone }: Props) {
+  const { colors } = useTheme();
   return (
     <View style={styles.root} accessibilityLiveRegion="polite">
-      <AppText variant="display">Session complete</AppText>
+      <Celebration title="Session complete" subtitle="Another idea in your vault." />
       {result ? (
-        <View style={styles.stats}>
-          <Card style={styles.stat} accessible accessibilityLabel={`${result.streak} day streak`}>
-            <AppText variant="display">{result.streak}</AppText>
-            <AppText muted>day streak</AppText>
-          </Card>
-          <Card
-            style={styles.stat}
-            accessible
-            accessibilityLabel={`${result.insights_collected} insights collected`}
-          >
-            <AppText variant="display">{result.insights_collected}</AppText>
-            <AppText muted>insights</AppText>
-          </Card>
-          <Card
-            style={styles.stat}
-            accessible
-            accessibilityLabel={`${result.minutes_credited} minutes learned`}
-          >
-            <AppText variant="display">{result.minutes_credited}</AppText>
-            <AppText muted>minutes</AppText>
-          </Card>
-        </View>
+        <Animated.View entering={FadeInDown.delay(320).duration(420)} style={styles.stats}>
+          <StatTile
+            value={result.streak}
+            label="day streak"
+            icon="flame"
+            tint={{ fg: colors.streak, bg: colors.streakSoft }}
+          />
+          <StatTile value={result.insights_collected} label="insights" icon="bulb" />
+          <StatTile
+            value={result.minutes_credited}
+            label="minutes"
+            icon="time"
+            tint={{ fg: colors.success, bg: colors.successSoft }}
+          />
+        </Animated.View>
       ) : (
         offline && (
-          <AppText muted>
+          <AppText muted style={styles.center}>
             Saved on this device. Your streak updates when you’re back online.
           </AppText>
         )
       )}
-      {onReadSummary && (
-        <Button label="Read the full summary" variant="secondary" onPress={onReadSummary} />
-      )}
-      <Button label="Explore more in Discover" variant="secondary" onPress={onDiscover} />
-      <Button label="Back to Today" onPress={onDone} />
+      <View style={styles.actions}>
+        <Button label="Back to Today" icon="sunny-outline" onPress={onDone} />
+        {onReadSummary && (
+          <Button
+            label="Read the full summary"
+            variant="secondary"
+            icon="document-text-outline"
+            onPress={onReadSummary}
+          />
+        )}
+        <Button
+          label="Explore more in Discover"
+          variant="ghost"
+          icon="compass-outline"
+          onPress={onDiscover}
+        />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.md },
+  root: { gap: spacing.lg, paddingTop: spacing.lg },
   stats: { flexDirection: 'row', gap: spacing.sm },
-  stat: { flex: 1, alignItems: 'center' },
+  center: { textAlign: 'center' },
+  actions: { gap: spacing.sm },
 });

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { spacing, useTheme } from './theme';
+import { SCREEN_PADDING, spacing, useTheme } from './theme';
 
 interface ScreenProps {
   children: ReactNode;
@@ -38,6 +38,12 @@ export function Screen({
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  body: { padding: spacing.lg, gap: spacing.md, flexGrow: 1 },
-  footer: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md, gap: spacing.sm },
+  body: {
+    paddingHorizontal: SCREEN_PADDING,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.xl,
+    gap: spacing.md,
+    flexGrow: 1,
+  },
+  footer: { paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.md, gap: spacing.sm },
 });

@@ -3,9 +3,21 @@
 // "No longer available" note (T070, FR-022); limit message (T071).
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Chip, Screen, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Button,
+  Card,
+  Chip,
+  Icon,
+  Screen,
+  SCREEN_PADDING,
+  ScreenHeader,
+  spacing,
+  Tag,
+  useTheme,
+} from '@/components';
 import { OfflineBadge } from '@/features/offline/OfflineBadge';
 import { sourceLabel } from '@/features/session/SummaryReader';
 import type { StashCollection, StashItem } from '@/features/stash/api';
@@ -32,6 +44,7 @@ export default function StashScreen() {
   if (!stash) {
     return (
       <Screen scroll={false}>
+        <ScreenHeader title="Stash" />
         <View style={styles.center} accessibilityLiveRegion="polite">
           {status === 'error' ? (
             <>
@@ -69,10 +82,29 @@ export default function StashScreen() {
 
   return (
     <Screen>
-      <AppText variant="title">Stash</AppText>
-      <AppText variant="caption" muted>
-        {usage}
-      </AppText>
+      <ScreenHeader overline="Saved for later" title="Stash" />
+      <View style={styles.usage}>
+        <AppText variant="caption" muted>
+          {usage}
+        </AppText>
+        {limits.saves_limit !== null && (
+          <View
+            style={[styles.track, { backgroundColor: colors.surfaceMuted }]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <View
+              style={[
+                styles.fill,
+                {
+                  backgroundColor: colors.primary,
+                  width: `${Math.min(100, (limits.saves_used / Math.max(1, limits.saves_limit)) * 100)}%`,
+                },
+              ]}
+            />
+          </View>
+        )}
+      </View>
       <LimitNotice />
       {error && (
         <Card>
@@ -82,15 +114,24 @@ export default function StashScreen() {
       )}
 
       {items.length === 0 ? (
-        <Card>
+        <Card style={styles.empty}>
+          <View style={[styles.emptyIcon, { backgroundColor: colors.primarySoft }]}>
+            <Icon name="bookmark-outline" size={28} color={colors.onPrimarySoft} />
+          </View>
           <AppText variant="heading">Nothing saved yet</AppText>
-          <AppText muted>
+          <AppText muted style={styles.centerText}>
             Tap Save on an idea card or a summary and it will be waiting for you here.
           </AppText>
         </Card>
       ) : (
         <>
-          <View style={styles.chips} accessibilityLabel="Filter saved items">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.bleed}
+            contentContainerStyle={styles.chips}
+            accessibilityLabel="Filter saved items"
+          >
             <Chip label="All" selected={active === 'all'} onPress={() => setFilter('all')} />
             <Chip
               label="Summaries"
@@ -110,7 +151,7 @@ export default function StashScreen() {
                 onPress={() => setFilter({ collection: c.id })}
               />
             ))}
-          </View>
+          </ScrollView>
           {shown.length === 0 && <AppText muted>Nothing here yet.</AppText>}
           {shown.map((item) => (
             <StashRow key={item.saved_item_id} item={item} collections={collections} />
@@ -121,6 +162,7 @@ export default function StashScreen() {
       <Button
         label={managing ? 'Hide collections' : 'Manage collections'}
         variant="secondary"
+        icon="folder-open-outline"
         onPress={() => setManaging((m) => !m)}
       />
       {managing && <CollectionsManager collections={collections} />}
@@ -133,16 +175,30 @@ function StashRow({ item, collections }: { item: StashItem; collections: StashCo
   const [picking, setPicking] = useState(false);
   const { piece, card } = item;
   const title = item.item_type === 'card' ? (card?.title ?? piece?.title) : piece?.title;
-  const kind =
+  const kind = item.item_type === 'card' ? 'Idea card' : 'Summary';
+  const detail =
     item.item_type === 'card'
-      ? `Idea card${piece ? ` · from ${piece.title}` : ''}`
-      : `Summary${piece?.est_minutes ? ` · ${piece.est_minutes} min` : ''}`;
+      ? piece
+        ? `from ${piece.title}`
+        : null
+      : piece?.est_minutes
+        ? `${piece.est_minutes} min`
+        : null;
 
   return (
     <Card style={styles.row}>
-      <AppText variant="caption" muted>
-        {kind}
-      </AppText>
+      <View style={styles.kind}>
+        <Tag
+          label={kind}
+          tone={item.item_type === 'card' ? 'streak' : 'primary'}
+          icon={item.item_type === 'card' ? 'albums-outline' : 'document-text-outline'}
+        />
+        {detail && (
+          <AppText variant="caption" muted numberOfLines={1} style={styles.flex}>
+            {detail}
+          </AppText>
+        )}
+      </View>
       <AppText variant="heading">{title ?? 'Saved item'}</AppText>
       {item.item_type === 'piece' && item.available ? (
         <OfflineBadge pieceId={item.item_id} />
@@ -186,7 +242,22 @@ function StashRow({ item, collections }: { item: StashItem; collections: StashCo
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
   centerText: { textAlign: 'center' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chips: { gap: spacing.sm, paddingHorizontal: SCREEN_PADDING },
+  bleed: { marginHorizontal: -SCREEN_PADDING, flexGrow: 0 },
+  usage: { gap: 6 },
+  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  fill: { height: 6, borderRadius: 3 },
+  empty: { alignItems: 'center', paddingVertical: spacing.xl },
+  emptyIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.sm,
+  },
+  kind: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flex: { flex: 1 },
   row: { gap: spacing.sm },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, alignItems: 'center' },
 });

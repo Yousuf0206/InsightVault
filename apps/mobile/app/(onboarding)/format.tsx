@@ -2,9 +2,16 @@
 import { FORMAT_OPTIONS, type LearningFormat } from '@insightvault/shared';
 import { View } from 'react-native';
 
-import { AppText, Button, Screen, spacing } from '@/components';
+import { Button, type IconName, Screen, spacing } from '@/components';
 import { OptionCard } from '@/features/onboarding/OptionCard';
+import { StepHeader } from '@/features/onboarding/StepHeader';
 import { dispatch, useOnboarding } from '@/features/onboarding/store';
+
+const ICONS: Record<LearningFormat, IconName> = {
+  read: 'reader-outline',
+  listen: 'headset-outline',
+  mix: 'swap-horizontal-outline',
+};
 
 const DESCRIPTIONS: Record<LearningFormat, string> = {
   read: 'Read at your own pace',
@@ -18,13 +25,14 @@ export default function FormatScreen() {
     <Screen
       footer={<Button label="Back" variant="ghost" onPress={() => dispatch({ type: 'back' })} />}
     >
-      <AppText variant="title">How do you like to learn?</AppText>
+      <StepHeader step={3} title="How do you like to learn?" />
       <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
         {FORMAT_OPTIONS.map((o) => (
           <OptionCard
             key={o.value}
             label={o.label}
             description={DESCRIPTIONS[o.value]}
+            icon={ICONS[o.value]}
             selected={format === o.value}
             onPress={() => dispatch({ type: 'setFormat', format: o.value })}
           />

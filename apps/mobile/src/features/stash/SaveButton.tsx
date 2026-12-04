@@ -1,9 +1,17 @@
 // T067: Save / Saved toggle for idea cards and summaries, with clear visual confirmation
 // (US4 scenarios 1–2). Optimistic: it flips at once and rolls back if the server says no.
 import { useEffect } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 
-import { AppText, MIN_TOUCH_TARGET, radius, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Icon,
+  MIN_TOUCH_TARGET,
+  PressableScale,
+  radius,
+  spacing,
+  useTheme,
+} from '@/components';
 
 import type { SavedItemType } from './api';
 import { ensureStash, isSaved, toggleSave, useStash } from './store';
@@ -32,26 +40,26 @@ export function SaveButton({ itemType, itemId, itemLabel }: Props) {
   };
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityLabel={`${saved ? 'Remove' : 'Save'} ${what}: ${itemLabel}`}
       accessibilityState={{ selected: saved }}
       testID={`save-${itemType}-${itemId}`}
       onPress={() => void onPress()}
       hitSlop={8}
-      style={({ pressed }) => [
-        styles.base,
-        {
-          backgroundColor: saved ? colors.primary : 'transparent',
-          borderColor: colors.primary,
-          opacity: pressed ? 0.7 : 1,
-        },
-      ]}
+      haptic="select"
+      scaleTo={0.94}
+      style={[styles.base, { backgroundColor: saved ? colors.primary : colors.primarySoft }]}
     >
-      <AppText variant="label" style={{ color: saved ? colors.onPrimary : colors.primary }}>
-        {saved ? '✓ Saved' : 'Save'}
+      <Icon
+        name={saved ? 'bookmark' : 'bookmark-outline'}
+        size={16}
+        color={saved ? colors.onPrimary : colors.onPrimarySoft}
+      />
+      <AppText variant="label" style={{ color: saved ? colors.onPrimary : colors.onPrimarySoft }}>
+        {saved ? 'Saved' : 'Save'}
       </AppText>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -61,7 +69,8 @@ const styles = StyleSheet.create({
     minWidth: MIN_TOUCH_TARGET * 2,
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
-    borderWidth: 1.5,
+    flexDirection: 'row',
+    gap: 6,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-start',

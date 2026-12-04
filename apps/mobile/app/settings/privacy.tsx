@@ -3,9 +3,9 @@
 import { Stack, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { AppText, Card, Screen, spacing } from '@/components';
+import { AppText, Card, Screen, spacing, Toggle } from '@/components';
 import { SettingsRow } from '@/features/settings/SettingsRow';
 import { isAnalyticsEnabled, setAnalyticsEnabled } from '@/services/analytics';
 
@@ -45,7 +45,7 @@ export default function PrivacySettingsScreen() {
               {ANALYTICS_DETAIL}
             </AppText>
           </View>
-          <Switch
+          <Toggle
             accessibilityLabel="Share usage analytics"
             accessibilityHint={ANALYTICS_DETAIL}
             value={analytics}
@@ -67,6 +67,7 @@ export default function PrivacySettingsScreen() {
       {PRIVACY_URL ? (
         <SettingsRow
           label="Privacy policy"
+          icon="document-text-outline"
           hint="Opens in the browser"
           onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)}
         />
@@ -74,12 +75,15 @@ export default function PrivacySettingsScreen() {
       {TERMS_URL ? (
         <SettingsRow
           label="Terms of use"
+          icon="reader-outline"
           hint="Opens in the browser"
           onPress={() => void WebBrowser.openBrowserAsync(TERMS_URL)}
         />
       ) : null}
       <SettingsRow
         label="Delete account and data"
+        icon="trash-outline"
+        tone="danger"
         detail="In Account settings"
         onPress={() => router.push('/settings/account')}
       />

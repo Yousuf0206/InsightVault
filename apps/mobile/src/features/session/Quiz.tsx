@@ -1,8 +1,22 @@
 // T059: quiz with immediate feedback and an explanation for every answer (FR-010).
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { AppText, Button, MIN_TOUCH_TARGET, radius, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Button,
+  fonts,
+  haptics,
+  Icon,
+  MIN_TOUCH_TARGET,
+  PressableScale,
+  radius,
+  spacing,
+  useTheme,
+} from '@/components';
+
+const LETTERS = 'ABCDEFGH';
 
 export interface QuizQuestion {
   prompt: string;
@@ -34,6 +48,8 @@ export function Quiz({ questions, onAnswer, onComplete }: Props) {
     setChosen(i);
     const correct = i === q.correctIndex;
     if (correct) setCorrectCount((c) => c + 1);
+    if (correct) haptics.success();
+    else haptics.tap();
     onAnswer?.(qi, i, correct);
   };
 
@@ -48,49 +64,121 @@ export function Quiz({ questions, onAnswer, onComplete }: Props) {
 
   return (
     <View style={styles.root}>
-      <AppText variant="caption" muted>
-        Question {qi + 1} of {questions.length}
-      </AppText>
-      <AppText variant="heading" accessibilityRole="header">
+      <View style={styles.progress}>
+        <AppText variant="overline" style={{ color: colors.accent }}>
+          Question {qi + 1} of {questions.length}
+        </AppText>
+        <View
+          style={styles.bars}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {questions.map((_, i) => (
+            <View
+              key={i}
+              style={[
+                styles.bar,
+                { backgroundColor: i <= qi ? colors.primary : colors.surfaceMuted },
+              ]}
+            />
+          ))}
+        </View>
+      </View>
+      <AppText variant="title" accessibilityRole="header" style={styles.prompt}>
         {q.prompt}
       </AppText>
       <View style={styles.options} accessibilityRole="radiogroup">
         {q.options.map((option, i) => {
           const showCorrect = answered && i === q.correctIndex;
           const showWrong = answered && i === chosen && !isCorrect;
+          const faded = answered && !showCorrect && !showWrong;
+          const fg = showCorrect ? colors.success : showWrong ? colors.danger : colors.text;
           return (
-            <Pressable
+            <PressableScale
               key={i}
               testID={`quiz-option-${i}`}
               accessibilityRole="radio"
               accessibilityState={{ checked: chosen === i, disabled: answered }}
               accessibilityLabel={`${option}${showCorrect ? ', correct answer' : showWrong ? ', your answer, incorrect' : ''}`}
               onPress={() => choose(i)}
+              disabled={answered}
+              scaleTo={0.98}
               style={[
                 styles.option,
-                { borderColor: colors.border, backgroundColor: colors.surface },
-                showCorrect && { borderColor: colors.success },
-                showWrong && { borderColor: colors.danger },
+                { borderColor: colors.hairline, backgroundColor: colors.surface },
+                showCorrect && { borderColor: colors.success, backgroundColor: colors.successSoft },
+                showWrong && { borderColor: colors.danger, backgroundColor: colors.dangerSoft },
+                faded && { opacity: 0.55 },
               ]}
             >
-              <AppText
-                style={showCorrect ? { color: colors.success, fontWeight: '600' } : undefined}
+              <View
+                style={[
+                  styles.letter,
+                  {
+                    backgroundColor: showCorrect
+                      ? colors.success
+                      : showWrong
+                        ? colors.danger
+                        : colors.surfaceMuted,
+                  },
+                ]}
               >
-                {showCorrect ? '✓ ' : showWrong ? '✗ ' : ''}
+                {showCorrect || showWrong ? (
+                  <Icon
+                    name={showCorrect ? 'checkmark' : 'close'}
+                    size={16}
+                    color={colors.surface}
+                  />
+                ) : (
+                  <AppText variant="label" muted>
+                    {LETTERS[i]}
+                  </AppText>
+                )}
+              </View>
+              <AppText
+                style={[
+                  styles.flex,
+                  { color: fg },
+                  (showCorrect || showWrong) && { fontFamily: fonts.semibold },
+                ]}
+              >
                 {option}
               </AppText>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>
       {answered && (
-        <View style={styles.feedback} accessibilityLiveRegion="polite">
-          <AppText variant="label" style={{ color: isCorrect ? colors.success : colors.danger }}>
-            {isCorrect ? 'Correct' : 'Not quite'}
-          </AppText>
+        <Animated.View
+          entering={FadeInDown.duration(300)}
+          style={[
+            styles.feedback,
+            { backgroundColor: isCorrect ? colors.successSoft : colors.dangerSoft },
+          ]}
+          accessibilityLiveRegion="polite"
+        >
+          <View style={styles.feedbackHead}>
+            <Icon
+              name={isCorrect ? 'checkmark-circle' : 'information-circle'}
+              size={22}
+              color={isCorrect ? colors.success : colors.danger}
+            />
+            <AppText
+              variant="heading"
+              style={{ color: isCorrect ? colors.success : colors.danger }}
+            >
+              {isCorrect ? 'Correct' : 'Not quite'}
+            </AppText>
+          </View>
           <AppText>{q.explanation}</AppText>
-          <Button label={last ? 'Finish' : 'Next question'} onPress={next} />
-        </View>
+        </Animated.View>
+      )}
+      {answered && (
+        <Button
+          label={last ? 'Finish' : 'Next question'}
+          icon={last ? 'flag' : 'arrow-forward'}
+          onPress={next}
+        />
       )}
     </View>
   );
@@ -98,13 +186,28 @@ export function Quiz({ questions, onAnswer, onComplete }: Props) {
 
 const styles = StyleSheet.create({
   root: { gap: spacing.md },
-  options: { gap: spacing.sm },
+  progress: { gap: spacing.sm },
+  bars: { flexDirection: 'row', gap: 6 },
+  bar: { flex: 1, height: 4, borderRadius: 2 },
+  prompt: { fontSize: 22, lineHeight: 29 },
+  options: { gap: spacing.sm + 2 },
   option: {
-    minHeight: MIN_TOUCH_TARGET,
+    minHeight: MIN_TOUCH_TARGET + 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
     borderWidth: 1.5,
-    borderRadius: radius.md,
+    borderRadius: radius.lg,
     padding: spacing.md,
+  },
+  letter: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    alignItems: 'center',
     justifyContent: 'center',
   },
-  feedback: { gap: spacing.sm },
+  feedback: { gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg },
+  feedbackHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flex: { flex: 1 },
 });

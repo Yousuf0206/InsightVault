@@ -1,44 +1,51 @@
 // T026: main tab navigation (plan.md Project Structure: today, discover, stash, progress).
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+// Each tab draws its own large title (ScreenHeader), so the navigator header is hidden.
+import { Tabs } from 'expo-router';
+import { type ColorValue, StyleSheet } from 'react-native';
 
-import { AppText, useTheme } from '@/components';
+import { fonts, haptics, Icon, type IconName, useTheme } from '@/components';
 
-function SettingsButton() {
-  return (
-    <Link href="/settings" asChild>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Settings"
-        hitSlop={12}
-        style={{ paddingHorizontal: 16 }}
-      >
-        <AppText variant="label">Settings</AppText>
-      </Pressable>
-    </Link>
-  );
-}
+const tabIcon = (active: IconName, inactive: IconName) => {
+  function TabIcon({ focused, color }: { focused: boolean; color: ColorValue }) {
+    return <Icon name={focused ? active : inactive} size={24} color={color} />;
+  }
+  return TabIcon;
+};
 
 export default function TabsLayout() {
   const { colors } = useTheme();
   return (
     <Tabs
+      screenListeners={{ tabPress: () => haptics.select() }}
       screenOptions={{
-        headerRight: () => <SettingsButton />,
-        headerStyle: { backgroundColor: colors.background },
-        headerTintColor: colors.text,
-        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border },
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: colors.tabBar,
+          borderTopColor: colors.hairline,
+          borderTopWidth: StyleSheet.hairlineWidth,
+          paddingTop: 4,
+        },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarIcon: () => null,
-        tabBarIconStyle: { display: 'none' },
-        tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 12 },
       }}
     >
-      <Tabs.Screen name="today" options={{ title: 'Today' }} />
-      <Tabs.Screen name="discover" options={{ title: 'Discover' }} />
-      <Tabs.Screen name="stash" options={{ title: 'Stash' }} />
-      <Tabs.Screen name="progress" options={{ title: 'Progress' }} />
+      <Tabs.Screen
+        name="today"
+        options={{ title: 'Today', tabBarIcon: tabIcon('sunny', 'sunny-outline') }}
+      />
+      <Tabs.Screen
+        name="discover"
+        options={{ title: 'Discover', tabBarIcon: tabIcon('compass', 'compass-outline') }}
+      />
+      <Tabs.Screen
+        name="stash"
+        options={{ title: 'Stash', tabBarIcon: tabIcon('bookmark', 'bookmark-outline') }}
+      />
+      <Tabs.Screen
+        name="progress"
+        options={{ title: 'Progress', tabBarIcon: tabIcon('flame', 'flame-outline') }}
+      />
     </Tabs>
   );
 }

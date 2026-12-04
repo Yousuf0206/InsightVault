@@ -58,7 +58,7 @@ export function SessionFlow({
     return (
       <>
         <SummaryReader piece={piece} />
-        <Button label="Continue to idea cards" onPress={next} />
+        <Button label="Continue to idea cards" icon="arrow-forward" onPress={next} />
       </>
     );
   }

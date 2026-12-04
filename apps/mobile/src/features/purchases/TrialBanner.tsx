@@ -33,6 +33,7 @@ export function TrialBanner() {
       <Button
         label="Manage subscription"
         variant="secondary"
+        icon="card-outline"
         onPress={() => router.push('/settings/subscription')}
       />
     </Card>

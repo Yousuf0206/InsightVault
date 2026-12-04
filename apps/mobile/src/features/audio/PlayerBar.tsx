@@ -3,7 +3,16 @@
 import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Chip, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Card,
+  Chip,
+  Icon,
+  type IconName,
+  PressableScale,
+  spacing,
+  useTheme,
+} from '@/components';
 
 import {
   loadAudio,
@@ -67,7 +76,7 @@ export function PlayerBar({ piece, info, fromTodaySession }: Props) {
         {clock(p.position)} / {clock(p.duration)}
       </AppText>
       <View
-        style={[styles.track, { backgroundColor: colors.border }]}
+        style={[styles.track, { backgroundColor: colors.surfaceMuted }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
@@ -82,17 +91,20 @@ export function PlayerBar({ piece, info, fromTodaySession }: Props) {
         />
       </View>
       <View style={styles.controls}>
-        <Button
-          label={`−${SKIP_SECONDS}s`}
-          variant="secondary"
-          accessibilityLabel={`Back ${SKIP_SECONDS} seconds`}
+        <RoundControl
+          icon="play-back"
+          label={`Back ${SKIP_SECONDS} seconds`}
           onPress={() => void skip(-SKIP_SECONDS)}
         />
-        <Button label={p.playing ? 'Pause' : 'Play'} onPress={p.playing ? pause : play} />
-        <Button
-          label={`+${SKIP_SECONDS}s`}
-          variant="secondary"
-          accessibilityLabel={`Forward ${SKIP_SECONDS} seconds`}
+        <RoundControl
+          icon={p.playing ? 'pause' : 'play'}
+          label={p.playing ? 'Pause' : 'Play'}
+          onPress={p.playing ? pause : play}
+          big
+        />
+        <RoundControl
+          icon="play-forward"
+          label={`Forward ${SKIP_SECONDS} seconds`}
           onPress={() => void skip(SKIP_SECONDS)}
         />
       </View>
@@ -105,10 +117,52 @@ export function PlayerBar({ piece, info, fromTodaySession }: Props) {
   );
 }
 
+function RoundControl({
+  icon,
+  label,
+  onPress,
+  big,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  big?: boolean;
+}) {
+  const { colors } = useTheme();
+  const size = big ? 64 : 48;
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      haptic={big ? 'tap' : undefined}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: big ? colors.primary : colors.primarySoft,
+      }}
+    >
+      <Icon
+        name={icon}
+        size={big ? 28 : 20}
+        color={big ? colors.onPrimary : colors.onPrimarySoft}
+      />
+    </PressableScale>
+  );
+}
+
 const styles = StyleSheet.create({
-  root: { gap: spacing.sm },
-  track: { height: 4, borderRadius: 2, overflow: 'hidden' },
-  fill: { height: 4 },
-  controls: { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' },
-  speeds: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap' },
+  root: { gap: spacing.md },
+  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  fill: { height: 6, borderRadius: 3 },
+  controls: {
+    flexDirection: 'row',
+    gap: spacing.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  speeds: { flexDirection: 'row', gap: spacing.xs, flexWrap: 'wrap', justifyContent: 'center' },
 });

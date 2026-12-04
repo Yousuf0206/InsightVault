@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Platform, View } from 'react-native';
 
-import { AppText, Button, spacing, useTheme } from '@/components';
+import { AppText, Button, spacing, Tag, useTheme } from '@/components';
 
 import { isPremiumNow, usePremium } from '../purchases/entitlements';
 import { DownloadError, downloadPiece, removeDownload, useDownloads } from './downloads';
@@ -25,6 +25,7 @@ export function DownloadButton({ pieceId, title }: { pieceId: string; title: str
       <Button
         label="Download for offline (Premium)"
         variant="ghost"
+        icon="cloud-download-outline"
         accessibilityHint="Shows what Premium includes"
         onPress={() => router.push('/paywall?source=download')}
       />
@@ -42,12 +43,11 @@ export function DownloadButton({ pieceId, title }: { pieceId: string; title: str
         />
       ) : downloaded ? (
         <>
-          <AppText variant="caption" style={{ color: colors.success }}>
-            ✓ Available offline
-          </AppText>
+          <Tag label="Available offline" tone="success" icon="cloud-done-outline" />
           <Button
             label="Remove download"
             variant="ghost"
+            icon="trash-outline"
             accessibilityLabel={`Remove download of ${title}`}
             onPress={() => void removeDownload(pieceId)}
           />
@@ -56,6 +56,7 @@ export function DownloadButton({ pieceId, title }: { pieceId: string; title: str
         <Button
           label="Download for offline"
           variant="secondary"
+          icon="cloud-download-outline"
           accessibilityLabel={`Download ${title} for offline use`}
           onPress={() => {
             setError(null);

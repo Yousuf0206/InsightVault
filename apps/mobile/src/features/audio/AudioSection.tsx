@@ -4,8 +4,9 @@
 // Audio never autoplays; the user presses Play. Pieces without audio show nothing; Premium-only
 // audio says so plainly.
 import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-import { AppText, Button } from '@/components';
+import { AppText, Button, Icon, spacing, useTheme } from '@/components';
 
 import { fetchAudioInfo, type AudioInfo } from './player';
 import { PlayerBar } from './PlayerBar';
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function AudioSection({ piece, fromTodaySession, startOpen }: Props) {
+  const { colors } = useTheme();
   const [info, setInfo] = useState<AudioInfo | null>(null);
   const [open, setOpen] = useState(startOpen);
 
@@ -34,9 +36,12 @@ export function AudioSection({ piece, fromTodaySession, startOpen }: Props) {
   if (!info || info.reason === 'unavailable') return null;
   if (!info.allowed || !info.audio) {
     return (
-      <AppText variant="caption" muted>
-        Audio for this piece is included with Premium. Your Today piece always comes with audio.
-      </AppText>
+      <View style={styles.note}>
+        <Icon name="headset-outline" size={16} color={colors.textMuted} />
+        <AppText variant="caption" muted style={styles.flex}>
+          Audio for this piece is included with Premium. Your Today piece always comes with audio.
+        </AppText>
+      </View>
     );
   }
   if (!open) {
@@ -45,9 +50,15 @@ export function AudioSection({ piece, fromTodaySession, startOpen }: Props) {
       <Button
         label={`Listen to the full summary (${minutes} min)`}
         variant="secondary"
+        icon="headset"
         onPress={() => setOpen(true)}
       />
     );
   }
   return <PlayerBar piece={piece} info={info} fromTodaySession={fromTodaySession} />;
 }
+
+const styles = StyleSheet.create({
+  note: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
+  flex: { flex: 1 },
+});

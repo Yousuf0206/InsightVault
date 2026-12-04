@@ -24,7 +24,7 @@ export function NameInput(props: TextInputProps & { label: string }) {
       style={[
         styles.input,
         typography.body,
-        { color: colors.text, borderColor: colors.border, backgroundColor: colors.background },
+        { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
         style,
       ]}
       {...rest}

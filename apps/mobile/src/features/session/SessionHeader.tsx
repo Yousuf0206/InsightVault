@@ -1,7 +1,7 @@
 import { GOALS, type GoalSlug, type SessionType } from '@insightvault/shared';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, spacing } from '@/components';
+import { AppText, Icon, spacing, Tag, useTheme } from '@/components';
 import type { ReaderPiece } from '@/starter-content';
 
 import { sourceLabel } from './SummaryReader';
@@ -27,25 +27,51 @@ interface Props {
 }
 
 export function SessionHeader({ piece, sessionType, goals, fallbackReason }: Props) {
+  const { colors } = useTheme();
   const tags = piece.goals
     .filter((g) => !goals || goals.includes(g.slug))
-    .map((g) => GOALS.find((x) => x.slug === g.slug)?.name ?? g.slug);
+    .map((g) => ({ slug: g.slug, name: GOALS.find((x) => x.slug === g.slug)?.name ?? g.slug }));
   const message = fallbackReason ? FALLBACK_MESSAGES[fallbackReason] : undefined;
 
   return (
     <View style={styles.root}>
-      <AppText variant="caption" muted>
+      <AppText variant="overline" style={{ color: colors.accent }}>
         {sessionLengthLabel(sessionType, piece.estMinutes)}
       </AppText>
-      <AppText variant="title">{piece.title}</AppText>
-      <AppText variant="caption" muted>
-        {tags.join(' · ')} — {sourceLabel(piece.source)}
+      <AppText variant="display" style={styles.title}>
+        {piece.title}
       </AppText>
-      {message && <AppText variant="caption">{message}</AppText>}
+      <View style={styles.tags}>
+        {tags.map((t) => (
+          <Tag key={t.slug} label={t.name} goal={t.slug} />
+        ))}
+        <AppText variant="caption" muted style={styles.source}>
+          {sourceLabel(piece.source)}
+        </AppText>
+      </View>
+      {message && (
+        <View style={[styles.note, { backgroundColor: colors.primarySoft }]}>
+          <Icon name="information-circle" size={18} color={colors.onPrimarySoft} />
+          <AppText variant="caption" style={[styles.flex, { color: colors.onPrimarySoft }]}>
+            {message}
+          </AppText>
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.xs },
+  root: { gap: spacing.sm, marginBottom: spacing.xs },
+  title: { fontSize: 30, lineHeight: 36 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
+  source: { marginLeft: 2 },
+  note: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    padding: spacing.md - 4,
+    borderRadius: 14,
+    alignItems: 'flex-start',
+  },
+  flex: { flex: 1 },
 });

@@ -2,14 +2,16 @@
 // screen (US6 scenario 2). Results update as the user types (debounced).
 import { GOALS, type GoalSlug } from '@insightvault/shared';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import {
   AppText,
   Chip,
+  Icon,
   MAX_FONT_SCALE,
   MIN_TOUCH_TARGET,
   radius,
+  SCREEN_PADDING,
   spacing,
   typography,
   useTheme,
@@ -26,30 +28,43 @@ interface Props {
 }
 
 export function SearchBox({ query, onQueryChange }: Pick<Props, 'query' | 'onQueryChange'>) {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   return (
-    <TextInput
-      accessibilityLabel="Search insights"
-      placeholder="Search by title, topic, author or goal"
-      placeholderTextColor={colors.textMuted}
-      value={query}
-      onChangeText={onQueryChange}
-      returnKeyType="search"
-      autoCorrect={false}
-      clearButtonMode="while-editing"
-      maxFontSizeMultiplier={MAX_FONT_SCALE}
+    <View
       style={[
-        styles.input,
-        typography.body,
-        { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
+        styles.search,
+        { backgroundColor: colors.surface },
+        scheme === 'dark'
+          ? { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline }
+          : { boxShadow: colors.shadow },
       ]}
-    />
+    >
+      <Icon name="search" size={20} color={colors.textMuted} />
+      <TextInput
+        accessibilityLabel="Search insights"
+        placeholder="Search titles, topics, authors"
+        placeholderTextColor={colors.textMuted}
+        value={query}
+        onChangeText={onQueryChange}
+        returnKeyType="search"
+        autoCorrect={false}
+        clearButtonMode="while-editing"
+        maxFontSizeMultiplier={MAX_FONT_SCALE}
+        style={[styles.input, typography.body, { color: colors.text }]}
+      />
+    </View>
   );
 }
 
 export function GoalFilter({ goal, onGoalChange }: Pick<Props, 'goal' | 'onGoalChange'>) {
   return (
-    <View style={styles.chips} accessibilityLabel="Filter by goal">
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.row}
+      style={styles.bleed}
+      accessibilityLabel="Filter by goal"
+    >
       <Chip label="All goals" selected={goal === null} onPress={() => onGoalChange(null)} />
       {GOALS.map((g) => (
         <Chip
@@ -59,7 +74,7 @@ export function GoalFilter({ goal, onGoalChange }: Pick<Props, 'goal' | 'onGoalC
           onPress={() => onGoalChange(goal === g.slug ? null : g.slug)}
         />
       ))}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -120,12 +135,18 @@ export function SearchResults({ query, onQueryChange, goal }: Omit<Props, 'onGoa
 }
 
 const styles = StyleSheet.create({
-  input: {
-    minHeight: MIN_TOUCH_TARGET,
-    borderWidth: 1,
-    borderRadius: radius.md,
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    minHeight: MIN_TOUCH_TARGET + 4,
+    borderRadius: radius.pill,
     paddingHorizontal: spacing.md,
   },
+  input: { flex: 1, minHeight: MIN_TOUCH_TARGET },
+  // Let the chip row scroll edge to edge past the screen padding.
+  bleed: { marginHorizontal: -SCREEN_PADDING, flexGrow: 0 },
+  row: { gap: spacing.sm, paddingHorizontal: SCREEN_PADDING },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   list: { gap: spacing.sm },
   empty: { gap: spacing.sm },

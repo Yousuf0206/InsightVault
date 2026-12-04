@@ -1,4 +1,13 @@
+import {
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+  Inter_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/inter';
 import { Stack, useNavigationContainerRef } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
 import { startAccountSync } from '@/features/auth/sessionEffects';
@@ -14,8 +23,22 @@ import { initSentry, navigationIntegration, Sentry } from '@/services/sentry';
 import { ensureSession } from '@/services/supabase';
 
 initSentry();
+// Keep the splash up until Inter is ready, so text never flashes in the system font.
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    Inter_800ExtraBold,
+  });
+  const fontsReady = fontsLoaded || !!fontError; // on error, fall back to the system font
+  useEffect(() => {
+    if (fontsReady) void SplashScreen.hideAsync().catch(() => {});
+  }, [fontsReady]);
+
   const onboarding = useOnboarding();
   const onboarded = isOnboarded(onboarding);
   const firstSessionDone = onboarding.firstSessionCompletedAt !== null;
@@ -51,6 +74,8 @@ function RootLayout() {
       stopNotificationResponses();
     };
   }, []);
+
+  if (!fontsReady) return null;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>

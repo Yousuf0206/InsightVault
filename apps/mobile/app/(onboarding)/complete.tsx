@@ -4,13 +4,17 @@ import { useRouter, type Href } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Card, Screen, spacing } from '@/components';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+
+import { AppText, Button, Screen, spacing, StatTile, useTheme } from '@/components';
+import { Celebration } from '@/features/session/Celebration';
 import { dispatch, useOnboarding } from '@/features/onboarding/store';
 import { registerPushDevice, requestNotificationPermission } from '@/services/notifications';
 import { starterPieceFor } from '@/starter-content';
 
 export default function CompleteScreen() {
   const router = useRouter();
+  const { colors } = useTheme();
   const { goals } = useOnboarding();
   const [busy, setBusy] = useState(false);
   if (!goals.length) return null;
@@ -30,12 +34,14 @@ export default function CompleteScreen() {
         <>
           <Button
             label="Create a free account"
+            icon="person-add-outline"
             onPress={() => leave('/settings')}
             disabled={busy}
           />
           <Button
             label="Start 7-day free trial"
             variant="secondary"
+            icon="diamond-outline"
             onPress={() => leave('/paywall?source=first_session')}
             disabled={busy}
           />
@@ -44,22 +50,16 @@ export default function CompleteScreen() {
       }
     >
       <View style={styles.center}>
-        <AppText variant="display" style={styles.text}>
-          Nice work!
-        </AppText>
-        <View style={styles.stats}>
-          <Card style={styles.stat} accessible accessibilityLabel="Day 1 streak">
-            <AppText variant="display">Day 1</AppText>
-            <AppText muted>streak</AppText>
-          </Card>
-          <Card style={styles.stat} accessible accessibilityLabel="1 insight collected">
-            <AppText variant="display">1</AppText>
-            <AppText muted>insight collected</AppText>
-          </Card>
-        </View>
-        <AppText muted style={styles.text}>
-          You finished “{piece.title}”.
-        </AppText>
+        <Celebration title="Nice work!" subtitle={`You finished “${piece.title}”.`} />
+        <Animated.View entering={FadeInDown.delay(320).duration(420)} style={styles.stats}>
+          <StatTile
+            value="Day 1"
+            label="streak"
+            icon="flame"
+            tint={{ fg: colors.streak, bg: colors.streakSoft }}
+          />
+          <StatTile value={1} label="insight collected" icon="bulb" />
+        </Animated.View>
         <AppText style={styles.text}>
           Save your streak and insights with an account, or try Premium free for 7 days. You can do
           this any time later.
@@ -72,6 +72,5 @@ export default function CompleteScreen() {
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', gap: spacing.lg },
   text: { textAlign: 'center' },
-  stats: { flexDirection: 'row', gap: spacing.md },
-  stat: { flex: 1, alignItems: 'center' },
+  stats: { flexDirection: 'row', gap: spacing.sm },
 });

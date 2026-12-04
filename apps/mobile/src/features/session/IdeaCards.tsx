@@ -5,7 +5,16 @@ import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 type ViewToken = { index?: number | null };
 
-import { AppText, Button, Card, spacing } from '@/components';
+import {
+  AppText,
+  Button,
+  Card,
+  Icon,
+  radius,
+  SCREEN_PADDING,
+  spacing,
+  useTheme,
+} from '@/components';
 
 export interface IdeaCard {
   id?: string;
@@ -32,8 +41,9 @@ export function IdeaCards({
   doneLabel = 'Continue',
   renderCardFooter,
 }: Props) {
+  const { colors } = useTheme();
   const { width } = useWindowDimensions();
-  const pageWidth = width - spacing.lg * 2;
+  const pageWidth = width - SCREEN_PADDING * 2;
   const list = useRef<FlatList<IdeaCard>>(null);
   const [index, setIndex] = useState(Math.min(initialIndex, cards.length - 1));
   // Refs so rapid taps and the (stable) viewability callback always see the latest values.
@@ -78,9 +88,28 @@ export function IdeaCards({
 
   return (
     <View style={styles.root}>
-      <AppText variant="caption" muted accessibilityLiveRegion="polite">
-        Card {index + 1} of {cards.length}
-      </AppText>
+      <View style={styles.progress}>
+        <AppText variant="label" muted accessibilityLiveRegion="polite">
+          Card {index + 1} of {cards.length}
+        </AppText>
+        <View
+          style={styles.dots}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {cards.map((_, i) => (
+            <View
+              key={i}
+              style={[
+                styles.dot,
+                i === index
+                  ? { backgroundColor: colors.primary, width: 18 }
+                  : { backgroundColor: i < index ? colors.primary : colors.surfaceMuted },
+              ]}
+            />
+          ))}
+        </View>
+      </View>
       <FlatList
         ref={list}
         data={cards}
@@ -95,8 +124,14 @@ export function IdeaCards({
         renderItem={({ item, index: i }) => (
           <View style={{ width: pageWidth }}>
             <Card style={styles.card}>
-              <AppText variant="heading">{item.title}</AppText>
-              <AppText>{item.body}</AppText>
+              <View style={[styles.badge, { backgroundColor: colors.primarySoft }]}>
+                <Icon name="bulb" size={18} color={colors.onPrimarySoft} />
+              </View>
+              <AppText variant="title" style={styles.cardTitle}>
+                {item.title}
+              </AppText>
+              <AppText style={styles.cardBody}>{item.body}</AppText>
+              <View style={styles.flex} />
               {renderCardFooter?.(item, i)}
             </Card>
           </View>
@@ -105,6 +140,7 @@ export function IdeaCards({
       <View style={styles.nav}>
         <Button
           label="Previous"
+          icon="arrow-back"
           variant="secondary"
           onPress={() => goTo(index - 1)}
           disabled={index === 0}
@@ -113,7 +149,12 @@ export function IdeaCards({
         {last ? (
           <Button label={doneLabel} onPress={onDone} style={styles.navBtn} />
         ) : (
-          <Button label="Next" onPress={() => goTo(index + 1)} style={styles.navBtn} />
+          <Button
+            label="Next"
+            icon="arrow-forward"
+            onPress={() => goTo(index + 1)}
+            style={styles.navBtn}
+          />
         )}
       </View>
     </View>
@@ -121,8 +162,21 @@ export function IdeaCards({
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.sm },
-  card: { minHeight: 260, marginRight: 0 },
+  root: { gap: spacing.md },
+  progress: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  dots: { flexDirection: 'row', gap: 5, alignItems: 'center' },
+  dot: { width: 6, height: 6, borderRadius: 3 },
+  card: { minHeight: 300, gap: spacing.md, padding: spacing.lg },
+  badge: {
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardTitle: { fontSize: 22, lineHeight: 28 },
+  cardBody: { fontSize: 17, lineHeight: 26 },
+  flex: { flex: 1 },
   nav: { flexDirection: 'row', gap: spacing.sm },
   navBtn: { flex: 1 },
 });

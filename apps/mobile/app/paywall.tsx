@@ -4,10 +4,23 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import type { PurchasesPackage } from 'react-native-purchases';
 
-import { AppText, Button, Card, Screen, radius, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Button,
+  Card,
+  GradientCard,
+  Icon,
+  IconButton,
+  type IconName,
+  PressableScale,
+  Screen,
+  radius,
+  spacing,
+  useTheme,
+} from '@/components';
 import { refreshPremium, usePremium } from '@/features/purchases/entitlements';
 import { planInputFromPackage, toPlanView, type PlanView } from '@/features/purchases/plans';
 import { track } from '@/services/analytics';
@@ -16,11 +29,11 @@ import { buy, getPackages, purchasesAvailable, restore, hasPremium } from '@/ser
 const PRIVACY_URL = process.env.EXPO_PUBLIC_PRIVACY_URL;
 const TERMS_URL = process.env.EXPO_PUBLIC_TERMS_URL;
 
-const INCLUDED = [
-  'The full library, not just free pieces',
-  'Audio on every piece',
-  'Unlimited saves and collections',
-  'Download pieces to use offline',
+const INCLUDED: { icon: IconName; text: string }[] = [
+  { icon: 'library-outline', text: 'The full library, not just free pieces' },
+  { icon: 'headset-outline', text: 'Audio on every piece' },
+  { icon: 'bookmarks-outline', text: 'Unlimited saves and collections' },
+  { icon: 'cloud-download-outline', text: 'Download pieces to use offline' },
 ];
 
 interface Plan {
@@ -139,23 +152,46 @@ export default function PaywallScreen() {
         </>
       }
     >
-      <AppText variant="title">InsightVault Premium</AppText>
-      <View style={styles.list} accessibilityRole="list">
+      <IconButton icon="close" label="Close" onPress={close} />
+      <GradientCard style={styles.hero}>
+        <View style={[styles.heroIcon, { backgroundColor: colors.glass }]}>
+          <Icon name="diamond" size={26} color={colors.onGradient} />
+        </View>
+        <AppText variant="display" style={{ color: colors.onGradient }}>
+          InsightVault Premium
+        </AppText>
+        <AppText style={{ color: colors.onGradientMuted }}>
+          Go deeper on every goal, at your own pace.
+        </AppText>
+      </GradientCard>
+      <Card style={styles.list} accessibilityRole="list">
         {INCLUDED.map((line) => (
-          <AppText key={line}>• {line}</AppText>
+          <View key={line.text} style={styles.benefit}>
+            <View style={[styles.benefitIcon, { backgroundColor: colors.primarySoft }]}>
+              <Icon name={line.icon} size={18} color={colors.onPrimarySoft} />
+            </View>
+            <AppText style={styles.flex}>{line.text}</AppText>
+            <Icon name="checkmark-circle" size={20} color={colors.success} />
+          </View>
         ))}
-      </View>
+      </Card>
       <AppText muted>
         Today’s session, quizzes, streaks and free pieces stay free. No ads in either plan.
       </AppText>
 
       {notice ? (
-        <Card accessibilityLiveRegion="polite">
-          <AppText variant="heading">{notice}</AppText>
+        <Card accessibilityLiveRegion="polite" style={styles.noticeRow}>
+          <Icon name="checkmark-circle" size={24} color={colors.success} />
+          <AppText variant="heading" style={styles.flex}>
+            {notice}
+          </AppText>
         </Card>
       ) : premium.isPremium ? (
-        <Card>
-          <AppText variant="heading">You already have Premium.</AppText>
+        <Card style={styles.noticeRow}>
+          <Icon name="diamond" size={22} color={colors.accent} />
+          <AppText variant="heading" style={styles.flex}>
+            You already have Premium.
+          </AppText>
         </Card>
       ) : plans === null ? (
         <ActivityIndicator color={colors.primary} accessibilityLabel="Loading plans" />
@@ -170,26 +206,44 @@ export default function PaywallScreen() {
           {plans.map(({ view }) => {
             const isSelected = view.id === selected;
             return (
-              <Pressable
+              <PressableScale
                 key={view.id}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: isSelected }}
                 accessibilityLabel={`${view.title}. ${view.price}. ${view.trialLabel ?? 'No free trial'}. ${view.terms}`}
                 onPress={() => setSelected(view.id)}
+                haptic="select"
+                scaleTo={0.98}
                 style={[
                   styles.plan,
                   {
-                    backgroundColor: colors.surface,
-                    borderColor: isSelected ? colors.primary : colors.border,
-                    borderWidth: isSelected ? 3 : 1,
+                    backgroundColor: isSelected ? colors.primarySoft : colors.surface,
+                    borderColor: isSelected ? colors.primary : colors.hairline,
                   },
                 ]}
               >
-                <AppText variant="heading">{view.title}</AppText>
-                <AppText variant="label">{view.price}</AppText>
+                <View style={styles.planHead}>
+                  <View style={styles.flex}>
+                    <AppText variant="heading">{view.title}</AppText>
+                    <AppText variant="title" style={{ color: colors.accent }}>
+                      {view.price}
+                    </AppText>
+                  </View>
+                  <View
+                    style={[
+                      styles.radio,
+                      {
+                        borderColor: isSelected ? colors.primary : colors.border,
+                        backgroundColor: isSelected ? colors.primary : 'transparent',
+                      },
+                    ]}
+                  >
+                    {isSelected && <Icon name="checkmark" size={14} color={colors.onPrimary} />}
+                  </View>
+                </View>
                 <AppText muted>{view.trialLabel ?? 'No free trial'}</AppText>
                 <AppText variant="caption">{view.terms}</AppText>
-              </Pressable>
+              </PressableScale>
             );
           })}
         </View>
@@ -227,7 +281,35 @@ export default function PaywallScreen() {
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.sm },
-  plan: { borderRadius: radius.lg, padding: spacing.md, gap: spacing.xs },
+  hero: { gap: spacing.sm, paddingVertical: spacing.xl },
+  heroIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.xs,
+  },
+  list: { gap: spacing.md },
+  benefit: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  benefitIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  noticeRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  plan: { borderRadius: radius.lg, padding: spacing.md + 4, gap: spacing.xs, borderWidth: 2 },
+  planHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  radio: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flex: { flex: 1 },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });

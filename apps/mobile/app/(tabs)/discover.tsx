@@ -6,7 +6,16 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { AppText, Button, Screen, spacing, useTheme } from '@/components';
+import {
+  AppText,
+  Button,
+  goalTint,
+  Screen,
+  ScreenHeader,
+  spacing,
+  Tag,
+  useTheme,
+} from '@/components';
 import { fetchDiscover, groupByGoal, type PieceCard } from '@/features/discover/api';
 import { PieceRow } from '@/features/discover/PieceRow';
 import { GoalFilter, SearchBox, SearchResults } from '@/features/discover/Search';
@@ -14,7 +23,7 @@ import { GoalFilter, SearchBox, SearchResults } from '@/features/discover/Search
 const PREVIEW = 3;
 
 export default function DiscoverScreen() {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const [data, setData] = useState<{ pieces: PieceCard[]; my_goals: GoalSlug[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
@@ -31,7 +40,7 @@ export default function DiscoverScreen() {
 
   return (
     <Screen>
-      <AppText variant="title">Discover</AppText>
+      <ScreenHeader overline="Explore the library" title="Discover" />
       <SearchBox query={query} onQueryChange={setQuery} />
       <GoalFilter goal={goal} onGoalChange={setGoal} />
 
@@ -49,10 +58,18 @@ export default function DiscoverScreen() {
           const open = expanded.has(g.slug);
           return (
             <View key={g.slug} style={styles.section}>
-              <AppText variant="heading" accessibilityRole="header">
-                {g.name}
-                {mine ? ' · Your goal' : ''}
-              </AppText>
+              <View style={styles.sectionHead}>
+                <View style={[styles.dot, { backgroundColor: goalTint(g.slug, scheme).fg }]} />
+                <AppText
+                  variant="heading"
+                  accessibilityRole="header"
+                  accessibilityLabel={`${g.name}${mine ? ', your goal' : ''}`}
+                  style={styles.flex}
+                >
+                  {g.name}
+                </AppText>
+                {mine && <Tag label="Your goal" tone="primary" icon="star" />}
+              </View>
               {pieces.length === 0 ? (
                 <AppText muted>New pieces for this goal are on their way.</AppText>
               ) : (
@@ -85,5 +102,8 @@ export default function DiscoverScreen() {
 
 const styles = StyleSheet.create({
   center: { gap: spacing.md },
-  section: { gap: spacing.sm },
+  section: { gap: spacing.sm + 2, marginTop: spacing.sm },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  flex: { flex: 1 },
 });

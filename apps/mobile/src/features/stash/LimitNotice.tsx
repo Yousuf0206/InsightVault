@@ -20,7 +20,7 @@ export function LimitNotice() {
 
   return (
     <Card style={styles.root} accessibilityLiveRegion="polite" accessibilityRole="alert">
-      <AppText variant="label">
+      <AppText variant="heading">
         {kind === 'saves' ? 'Save limit reached' : 'Collection limit reached'}
       </AppText>
       <AppText>{message}</AppText>
@@ -28,6 +28,7 @@ export function LimitNotice() {
         <Button
           label="See Premium"
           variant="secondary"
+          icon="diamond-outline"
           onPress={() => {
             dismissLimit();
             router.push('/paywall?source=stash_limit');
